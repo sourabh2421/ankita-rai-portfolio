@@ -154,7 +154,7 @@ h2.big .serif{color:var(--gold-ink);font-size:1.06em}
 
 <!-- 01 INTRODUCTION -->
 <section class="hero" aria-label="Introduction">
-  <div class="hero-kicker"><span class="hand">hi, I am Ankita. welcome to my corner of the internet</span><span class="sticker gold">est. in a newsroom</span></div>
+  <div class="hero-kicker"><span class="hand">hi, I am Ankita. welcome to my corner of the internet</span></div>
   <h1><span class="outline">Ankita</span><span class="rai">Rai</span></h1>
   <ul class="identity" aria-label="Who I am">
     <li>Journalist</li><li>Podcaster</li><li>Social media strategist</li>
@@ -224,6 +224,13 @@ h2.big .serif{color:var(--gold-ink);font-size:1.06em}
 .filter-btn .count{color:var(--gold-ink);font-weight:900}
 .filter-btn[aria-pressed="true"] .count{color:var(--highlight)}
 .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,34px);align-items:start}
+.work-group{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:clamp(18px,3vw,34px);padding-top:clamp(18px,3vw,28px);border-top:2.5px dashed rgba(20,22,26,.35)}
+.work-group:first-child{margin-top:0;padding-top:0;border-top:none}
+.work-group[hidden]{display:none}
+.work-group .g-num{font-weight:900;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:.85rem;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
+.work-group h3{margin:0;font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:900;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05}
+.work-group h3 .serif{color:var(--gold-ink);text-transform:none}
+.work-group .hand{font-size:1.35rem;color:var(--gold-ink);transform:rotate(-1.5deg)}
 @media(max-width:980px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.work-grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:2.5px solid var(--ink);box-shadow:7px 7px 0 var(--gold);display:flex;flex-direction:column;overflow:visible;position:relative;transition:transform .18s ease}
@@ -243,7 +250,6 @@ h2.big .serif{color:var(--gold-ink);font-size:1.06em}
 .card .thumb.type .big-word .serif{text-transform:none;color:var(--highlight)}
 .card .thumb.type.gold .big-word .serif{color:var(--dark)}
 .card .thumb.type .type-open{font-weight:900}
-.card .cat-sticker{position:absolute;top:-15px;left:14px;z-index:4}
 .card .body{padding:22px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
 .card .meta{font-size:.74rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .card h3{margin:0;font-size:1.1rem;font-weight:900;line-height:1.35}
@@ -337,7 +343,7 @@ footer a:hover{color:var(--gold-ink)}
     <svg class="squiggle" viewBox="0 0 280 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 24 2, 46 8 T 90 8 T 134 8 T 178 8 T 222 8 T 266 8" fill="none" stroke="#C59B27" stroke-width="5" stroke-linecap="round"/></svg>
   </h2>
   <p class="work-sub">Different stories. Different formats. <span class="serif">One storytelling instinct.</span></p>
-  <p class="lede">My ABP work, my NewsPoint Gen Z protest piece and the Trishula conversation sit at the top. The reels, explainers and podcast episodes fill in the rest. Tap a thumbnail to watch here, or open the original.</p>
+  <p class="lede">I start on the streets with my protest coverage and on-ground journalism. Then I move into the studio, starting with Times Pets and my podcast work. My remaining formats round out the section. Tap a thumbnail to watch here, or open the original.</p>
 
   <div class="filters" role="group" aria-label="Filter my work">
     <button class="filter-btn" data-filter="all" aria-pressed="true">All my work <span class="count"></span></button>
@@ -435,55 +441,76 @@ footer a:hover{color:var(--gold-ink)}
 </div>
 
 <script>
+var GROUPS = {
+ streets:{num:"01", title:"First, the <span class='serif'>streets</span>", note:"protest shoot, on-ground pieces, real people"},
+ studio:{num:"02", title:"Then, the <span class='serif'>studio</span>", note:"Times Pets first, podcast next"},
+ more:{num:"03", title:"And the rest of <span class='serif'>my work</span>", note:"one explainer to round it out"}
+};
 var WORK = [
- {cat:["video","podcast"], sticker:"Studio", platform:"Times Internet · PopLogic", yt:"Yt48ee9rmIw",
-  title:"Can Edible Spoons Save the Planet? Inside Trishula with Kruvil Patel",
-  format:"The Trishula video. A PopLogic Conversations episode I worked on as part of the Times Internet team, built like a masterclass for Gen Z."},
- {cat:["journalism"], sticker:"Journalism", platform:"NewsPoint", typeWord:"News<br><span class='serif'>Point</span>",
+ /* 01 streets: protest shoot and on-ground journalism first */
+ {group:"streets", cat:["journalism"], platform:"NewsPoint", typeWord:"News<br><span class='serif'>Point</span>",
   url:"https://www.newspointapp.com/ankita-rai/author/479278988.cms", openLabel:"See my NewsPoint author page ↗", typeOpen:"My author page ↗",
   title:"Gen Z protest piece",
   format:"A Gen Z protest piece from my NewsPoint work at Times Internet. Direct link to the piece is pending. My author page is linked below for now."},
- {cat:["journalism","video"], sticker:"ABP", platform:"ABP LIVE Podcasts · YouTube", yt:"ju7CfmP8WUY",
+ {group:"streets", cat:["journalism","video"], platform:"ABP LIVE Podcasts · YouTube", yt:"ju7CfmP8WUY",
   title:"एक गलती पर चुनाव के लिए होता है नॉमिनेशन रद्द: कब होता है नामांकन रद्द?",
   format:"My ABP election explainer from Lok Sabha Chunav 2024 coverage."},
- {cat:["journalism","video"], sticker:"Journalism reel", platform:"Times Internet · PopLogic reel", reel:"Dgp3szZxWin",
+ {group:"streets", cat:["journalism","video"], platform:"Times Internet · PopLogic reel", reel:"Dgp3szZxWin",
   title:"Spotify Wrapped: spying, but make it aesthetic",
   format:"My PopLogic reel on how Wrapped turns data collection into self expression, gamification and free promotion."},
- {cat:["journalism","video"], sticker:"Journalism reel", platform:"Times Internet · PopLogic reel", reel:"DgiBw3DpKgE",
+ {group:"streets", cat:["journalism","video"], platform:"Times Internet · PopLogic reel", reel:"DgiBw3DpKgE",
   title:"Why Gen Z talks in food slang",
   format:"My PopLogic reel on chopped, cooked and ate, and where that language actually comes from."},
- {cat:["journalism","video"], sticker:"Journalism reel", platform:"Times Internet · PopLogic reel", reel:"DhDgSRcB4Td",
+ {group:"streets", cat:["journalism","video"], platform:"Times Internet · PopLogic reel", reel:"DhDgSRcB4Td",
   title:"Gen Z is done with situationships",
   format:"My PopLogic reel on survey data showing Gen Z wants long term relationships and compatibility over casual labels."},
- {cat:["video"], sticker:"Studio reel", platform:"Times Pets · Instagram reel", reel:"DOvzIfsElXO",
-  title:"Dogs, but make them Bollywood characters",
-  format:"A Times Pets Talk studio game matching dog breeds to Bollywood film characters."},
- {cat:["video","podcast"], sticker:"Studio reel", platform:"Times Pets · Instagram reel", reel:"DK1QNIBxqYi",
-  title:"Times Pets Talk podcast teaser",
-  format:"A studio conversation on indie dogs, pets for retired parents, tail docking and everyday pet myths."},
- {cat:["video"], sticker:"Explainer", platform:"Times Internet · PopLogic", yt:"qXQLDmyf5_4",
-  title:"The Asura Paradox: Why Demons Worshipped Gods",
-  format:"A PopLogic explainer I contributed to as part of the team. A big mythology question, broken down for the feed."},
- {cat:["podcast","video"], sticker:"ABP", platform:"ABP LIVE Podcasts · YouTube", yt:"6SwjIB4LoC0",
-  title:"ज़िन्दगी की रफ्तार को शांति से देखने वाले Golden Boy के मन में कितना है शोर?",
-  format:"My ABP LIVE Podcasts long form Hindi conversation."},
- {cat:["podcast","video"], sticker:"ABP", platform:"ABP LIVE Podcasts · YouTube", yt:"CQwqUKEZBgo",
-  title:"दो कप चाय के साथ ज़िन्दगी भर की बातें",
-  format:"My ABP LIVE Podcasts people story, told over two cups of chai."},
- {cat:["journalism","video"], sticker:"ABP", platform:"ABP LIVE Podcasts · YouTube", yt:"CtdoiPJgMAM",
+ {group:"streets", cat:["journalism","video"], platform:"ABP LIVE Podcasts · YouTube", yt:"CtdoiPJgMAM",
   title:"ग़ज़ल गायिकी की दुनिया के सितारे ने कहा अलविदा: Pankaj Udhas tribute",
   format:"My ABP tribute story on the ghazal legend Pankaj Udhas."},
- {cat:["podcast","journalism"], sticker:"Podcast", platform:"ABP Live · Podcast", typeWord:"Let's<br><span class='serif'>Catch Up</span>", gold:true,
+
+ /* 02 studio: Times Pets video first, then podcast work */
+ {group:"studio", cat:["video"], platform:"Times Pets · Instagram reel", reel:"DOvzIfsElXO",
+  title:"Dogs, but make them Bollywood characters",
+  format:"A Times Pets Talk studio game matching dog breeds to Bollywood film characters."},
+ {group:"studio", cat:["video","podcast"], platform:"Times Pets · Instagram reel", reel:"DK1QNIBxqYi",
+  title:"Times Pets Talk podcast teaser",
+  format:"A studio conversation on indie dogs, pets for retired parents, tail docking and everyday pet myths."},
+ {group:"studio", cat:["video","podcast"], platform:"Times Internet · PopLogic", yt:"Yt48ee9rmIw",
+  title:"Can Edible Spoons Save the Planet? Inside Trishula with Kruvil Patel",
+  format:"The Trishula video. A PopLogic Conversations episode I worked on as part of the Times Internet team, built like a masterclass for Gen Z."},
+ {group:"studio", cat:["podcast","video"], platform:"ABP LIVE Podcasts · YouTube", yt:"6SwjIB4LoC0",
+  title:"ज़िन्दगी की रफ्तार को शांति से देखने वाले Golden Boy के मन में कितना है शोर?",
+  format:"My ABP LIVE Podcasts long form Hindi conversation."},
+ {group:"studio", cat:["podcast","video"], platform:"ABP LIVE Podcasts · YouTube", yt:"CQwqUKEZBgo",
+  title:"दो कप चाय के साथ ज़िन्दगी भर की बातें",
+  format:"My ABP LIVE Podcasts people story, told over two cups of chai."},
+ {group:"studio", cat:["podcast","journalism"], platform:"ABP Live · Podcast", typeWord:"Let's<br><span class='serif'>Catch Up</span>", gold:true,
   url:"https://news.abplive.com/podcasts/let-s-catch-up/mahua-moitra-expelled-from-lok-sabha-over-cash-for-query-allegation-1648706",
   title:"Let's Catch Up: Mahua Moitra expelled from Lok Sabha over cash-for-query allegation",
-  format:"My ABP podcast episode on a major parliamentary story."}
+  format:"My ABP podcast episode on a major parliamentary story."},
+
+ /* 03 remaining content */
+ {group:"more", cat:["video"], platform:"Times Internet · PopLogic", yt:"qXQLDmyf5_4",
+  title:"The Asura Paradox: Why Demons Worshipped Gods",
+  format:"A PopLogic explainer I contributed to as part of the team. A big mythology question, broken down for the feed."}
 ];
 
 var grid = document.getElementById("workGrid");
+var lastGroup = null;
 WORK.forEach(function(w){
+  if (w.group !== lastGroup) {
+    lastGroup = w.group;
+    var g = GROUPS[w.group];
+    var head = document.createElement("div");
+    head.className = "work-group";
+    head.setAttribute("data-group-head", w.group);
+    head.innerHTML = '<span class="g-num">' + g.num + '</span><h3>' + g.title + '</h3><span class="hand">' + g.note + '</span>';
+    grid.appendChild(head);
+  }
   var card = document.createElement("article");
   card.className = "card" + (w.reel ? " tape" : "");
   card.setAttribute("data-cat", w.cat.join(" "));
+  card.setAttribute("data-group", w.group);
   var href = w.yt ? "https://youtu.be/" + w.yt : (w.reel ? "https://www.instagram.com/reel/" + w.reel + "/" : w.url);
   var safeTitle = w.title.replace(/"/g,"&quot;");
   var cover;
@@ -496,7 +523,7 @@ WORK.forEach(function(w){
     cover = '<a class="thumb type' + (w.gold ? " gold" : "") + '" href="' + href + '" target="_blank" rel="noopener" aria-label="Open: ' + safeTitle + '">' +
       '<span class="big-word">' + w.typeWord + '</span><span class="type-open">' + (w.typeOpen || "Open ↗") + '</span></a>';
   }
-  card.innerHTML = '<span class="sticker cat-sticker' + (w.sticker.indexOf("Journalism") > -1 ? " gold" : " white") + '">' + w.sticker + '</span>' + cover +
+  card.innerHTML = cover +
     '<div class="body"><p class="meta">' + w.platform + '</p>' +
     '<h3><a href="' + href + '" target="_blank" rel="noopener">' + w.title + '</a></h3>' +
     '<p class="format">' + w.format + '</p>' +
@@ -516,6 +543,10 @@ buttons.forEach(function(btn){
     document.querySelectorAll(".card").forEach(function(card){
       var show = f === "all" || (" " + card.getAttribute("data-cat") + " ").indexOf(" " + f + " ") > -1;
       card.hidden = !show;
+    });
+    document.querySelectorAll("[data-group-head]").forEach(function(head){
+      var anyVisible = document.querySelector('.card[data-group="' + head.getAttribute("data-group-head") + '"]:not([hidden])');
+      head.hidden = !anyVisible;
     });
   });
 });
