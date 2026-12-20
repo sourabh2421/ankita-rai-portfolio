@@ -223,7 +223,7 @@ h2.big .serif{color:var(--gold-ink);font-size:1.06em}
 .filter-btn[aria-pressed="true"]{background:var(--dark);color:var(--paper)}
 .filter-btn .count{color:var(--gold-ink);font-weight:900}
 .filter-btn[aria-pressed="true"] .count{color:var(--highlight)}
-.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,34px);align-items:start}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,34px);align-items:stretch}
 .work-group{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:clamp(18px,3vw,34px);padding-top:clamp(18px,3vw,28px);border-top:2.5px dashed rgba(20,22,26,.35)}
 .work-group:first-child{margin-top:0;padding-top:0;border-top:none}
 .work-group[hidden]{display:none}
@@ -233,29 +233,33 @@ h2.big .serif{color:var(--gold-ink);font-size:1.06em}
 .work-group .hand{font-size:1.35rem;color:var(--gold-ink);transform:rotate(-1.5deg)}
 @media(max-width:980px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.work-grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:2.5px solid var(--ink);box-shadow:7px 7px 0 var(--gold);display:flex;flex-direction:column;overflow:visible;position:relative;transition:transform .18s ease}
-.card:nth-child(3n+1){transform:rotate(-.7deg)}
-.card:nth-child(3n+2){transform:rotate(.6deg);box-shadow:7px 7px 0 var(--slate)}
-.card:nth-child(3n){transform:rotate(-.4deg);box-shadow:7px 7px 0 var(--highlight)}
-.card:hover{transform:rotate(0) translate(-2px,-2px)}
+.card{background:var(--card);border:2.5px solid var(--ink);box-shadow:7px 7px 0 var(--gold);display:flex;flex-direction:column;height:100%;overflow:hidden;position:relative;transition:transform .18s ease}
+.card:nth-child(3n+2){box-shadow:7px 7px 0 var(--slate)}
+.card:nth-child(3n){box-shadow:7px 7px 0 var(--highlight)}
+.card:hover{transform:translate(-2px,-2px)}
 .card[hidden]{display:none}
-.card .thumb{aspect-ratio:16/10;overflow:hidden;position:relative;background:var(--dark);border:none;border-bottom:2.5px solid var(--ink);padding:0;width:100%;text-align:left;display:block}
+/* every cover, whatever the source, is the same 16/9 box */
+.card .thumb{aspect-ratio:16/9;flex:none;overflow:hidden;position:relative;background:var(--dark);border:none;border-bottom:2.5px solid var(--ink);padding:0;width:100%;text-align:left;display:block}
 .card .thumb img{width:100%;height:100%;object-fit:cover}
-.card .thumb .play{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:.85rem;border:2.5px solid var(--ink);box-shadow:2.5px 2.5px 0 var(--ink)}
-.card .embed-wrap{position:relative;height:clamp(400px,44vw,510px);background:var(--highlight);border-bottom:2.5px solid var(--ink);overflow:hidden}
-.card .embed-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.card .thumb.type{display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:var(--paper);text-decoration:none;background:var(--slate)}
+.card .play{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:.85rem;border:2.5px solid var(--ink);box-shadow:2.5px 2.5px 0 var(--ink);z-index:2;pointer-events:none}
+/* Instagram embeds are tall portrait posts: crop them into the same 16/9
+   cover box as the YouTube thumbnails. The iframe keeps its natural tall
+   height and is shifted up past the embed header, so the top of the reel
+   cover shows and the rest is clipped by overflow:hidden. */
+.card .embed-wrap{position:relative;aspect-ratio:16/9;flex:none;width:100%;background:var(--dark);border-bottom:2.5px solid var(--ink);overflow:hidden;container-type:inline-size}
+.card .embed-wrap iframe{position:absolute;left:0;top:-58px;width:100%;height:190cqw;min-height:560px;border:0;display:block}
+.card .thumb.type{display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;color:var(--paper);text-decoration:none;background:var(--slate)}
 .card .thumb.type.gold{background:var(--gold);color:var(--ink)}
-.card .thumb.type .big-word{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:900;line-height:1.02;text-transform:uppercase}
+.card .thumb.type .big-word{font-size:clamp(1.55rem,2.4vw,2.1rem);font-weight:900;line-height:1.02;text-transform:uppercase}
 .card .thumb.type .big-word .serif{text-transform:none;color:var(--highlight)}
 .card .thumb.type.gold .big-word .serif{color:var(--dark)}
 .card .thumb.type .type-open{font-weight:900}
-.card .body{padding:22px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
-.card .meta{font-size:.74rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.card h3{margin:0;font-size:1.1rem;font-weight:900;line-height:1.35}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .meta{font-size:.74rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;min-height:1.2em}
+.card h3{margin:0;font-size:1.1rem;font-weight:900;line-height:1.35;min-height:calc(1.35em * 3);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card h3 a{text-decoration:none}
 .card h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
-.card .format{margin:0;font-size:.94rem;line-height:1.58;color:#3c424d}
+.card .format{margin:0;font-size:.94rem;line-height:1.58;color:#3c424d;min-height:calc(1.58em * 3);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .card .open{margin-top:auto;font-weight:900;font-size:.92rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding-top:10px;min-height:44px}
 .card .open:hover{color:var(--gold-ink)}
 .work-note{margin-top:30px;color:#4a505c;font-size:.94rem;line-height:1.65;max-width:70ch}
@@ -320,9 +324,9 @@ footer a:hover{color:var(--gold-ink)}
   .rotator{min-height:2.15em}
   .cap{grid-template-columns:36px minmax(0,1fr);gap:12px}
   .cap p{grid-column:2}
-  .card .embed-wrap{height:500px}
-  .card:nth-child(n){transform:rotate(-.5deg)}
-  .card:nth-child(even){transform:rotate(.5deg)}
+  /* single column: covers stay 16/9, text takes only the room it needs */
+  .card h3{min-height:0;-webkit-line-clamp:4}
+  .card .format{min-height:0;-webkit-line-clamp:5}
   .contact-row{padding:16px}
   .contact-row .v{font-size:clamp(1rem,5vw,1.25rem)}
   .modal{padding:12px}
@@ -508,7 +512,7 @@ WORK.forEach(function(w){
     grid.appendChild(head);
   }
   var card = document.createElement("article");
-  card.className = "card" + (w.reel ? " tape" : "");
+  card.className = "card";
   card.setAttribute("data-cat", w.cat.join(" "));
   card.setAttribute("data-group", w.group);
   var href = w.yt ? "https://youtu.be/" + w.yt : (w.reel ? "https://www.instagram.com/reel/" + w.reel + "/" : w.url);
@@ -518,7 +522,7 @@ WORK.forEach(function(w){
     cover = '<button class="thumb" data-yt="' + w.yt + '" data-title="' + safeTitle + '" aria-label="Play my video: ' + safeTitle + '">' +
       '<img src="' + (window.__YT_THUMBS[w.yt]||('https://i.ytimg.com/vi/'+w.yt+'/hqdefault.jpg')) + '" alt="Video cover: ' + safeTitle + '" loading="lazy"><span class="play">▶</span></button>';
   } else if (w.reel) {
-    cover = '<div class="embed-wrap"><iframe src="https://www.instagram.com/reel/' + w.reel + '/embed/" title="Instagram reel: ' + safeTitle + '" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div>';
+    cover = '<div class="embed-wrap"><iframe src="https://www.instagram.com/reel/' + w.reel + '/embed/" title="Instagram reel: ' + safeTitle + '" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe><span class="play" aria-hidden="true">▶</span></div>';
   } else {
     cover = '<a class="thumb type' + (w.gold ? " gold" : "") + '" href="' + href + '" target="_blank" rel="noopener" aria-label="Open: ' + safeTitle + '">' +
       '<span class="big-word">' + w.typeWord + '</span><span class="type-open">' + (w.typeOpen || "Open ↗") + '</span></a>';
